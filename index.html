@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout Habits Questionnaire</title>
+<style>
+  :root { --accent: #1f7a5c; --bg: #f5f7f6; --card: #fff; --text: #1d2422; --muted: #66706d; --border: #dce2e0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .intro { color: var(--muted); margin: 0 0 24px; }
+  fieldset { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 0 0 14px; }
+  legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: 10px; }
+  legend + * { clear: both; }
+  .hint { font-weight: 400; color: var(--muted); font-size: .9rem; }
+  label.opt { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  label.opt:hover { background: #eef4f1; }
+  input[type=radio], input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  textarea { width: 100%; min-height: 72px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .scale { display: flex; gap: 8px; }
+  .scale label { flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 10px 0; cursor: pointer; font-weight: 600; }
+  .scale input { position: absolute; opacity: 0; pointer-events: none; }
+  .scale label:has(input:checked) { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .scale label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .scale-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin-top: 6px; }
+  .hidden { display: none; }
+  .error { color: #b3261e; font-size: .9rem; margin-top: 6px; }
+  button { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 14px 22px; font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
+  button:hover { filter: brightness(1.08); }
+  .thanks { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
+  .thanks pre { text-align: left; background: #f0f3f2; padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
+  .thanks button { width: auto; margin-top: 8px; }
+  /* New Omani rial sign (U+20C4, Central Bank of Oman 2025), drawn from SVG since most fonts don't have it yet */
+  .omr { display: inline-block; width: 1.3em; height: .72em; vertical-align: -.05em; margin-right: .1em; background: currentColor;
+          -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 741.36 415.06%22%3E%3Cpath d=%22M259.9,219.89c-.63-49.2,11.44-95.41,35.76-137.75C331.7,19.4,371.24-.36,439.78,34.99c10.67,5.5,53.6,35.43,57.81,44.54,5.03,10.87-27.48,103.87-29.11,122.3-34.69-37.51-99.37-98.66-154.85-69.62-45.05,23.58-12.02,62.54,11.46,87.68h406.25l-39.14,70.23-289.2-2c-1.11,4.66.87,3.3,2.53,4.6,12.44,9.72,80.97,31.54,94.75,31.54l172.05,1.99-39.49,71.25H10.03l39.24-71.24h272.14l-37.11-36.13H69.33l39.23-70.23h151.33Z%22/%3E%3C/svg%3E') center/contain no-repeat; mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 741.36 415.06%22%3E%3Cpath d=%22M259.9,219.89c-.63-49.2,11.44-95.41,35.76-137.75C331.7,19.4,371.24-.36,439.78,34.99c10.67,5.5,53.6,35.43,57.81,44.54,5.03,10.87-27.48,103.87-29.11,122.3-34.69-37.51-99.37-98.66-154.85-69.62-45.05,23.58-12.02,62.54,11.46,87.68h406.25l-39.14,70.23-289.2-2c-1.11,4.66.87,3.3,2.53,4.6,12.44,9.72,80.97,31.54,94.75,31.54l172.05,1.99-39.49,71.25H10.03l39.24-71.24h272.14l-37.11-36.13H69.33l39.23-70.23h151.33Z%22/%3E%3C/svg%3E') center/contain no-repeat; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .submit-error { color: #b3261e; margin: 10px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Workout Habits Questionnaire</h1>
+  <p class="intro">Takes about 3 minutes. Your answers help us understand how people train.</p>
+
+  <form id="survey" action="https://formspree.io/f/xbgyzann" method="POST" novalidate>
+    <fieldset data-required="checkbox">
+      <legend>1. How do you currently exercise? <span class="hint">(tick all that apply)</span></legend>
+      <label class="opt"><input type="checkbox" name="q1" value="Gym"> Gym</label>
+      <label class="opt"><input type="checkbox" name="q1" value="Home"> Home</label>
+      <label class="opt"><input type="checkbox" name="q1" value="Classes"> Classes</label>
+      <label class="opt"><input type="checkbox" name="q1" value="Outdoors"> Outdoors</label>
+      <label class="opt"><input type="checkbox" name="q1" value="I don't exercise at the moment" id="q1-none"> I don't exercise at the moment</label>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>2. How do you decide what to do in a workout?</legend>
+      <label class="opt"><input type="radio" name="q2" value="Follow a program"> Follow a program</label>
+      <label class="opt"><input type="radio" name="q2" value="A trainer tells me"> A trainer tells me</label>
+      <label class="opt"><input type="radio" name="q2" value="Social media or YouTube"> Social media or YouTube</label>
+      <label class="opt"><input type="radio" name="q2" value="I make it up as I go"> I make it up as I go</label>
+    </fieldset>
+
+    <fieldset data-required="text">
+      <legend><label for="q3">3. What's the hardest part of training on your own?</label></legend>
+      <textarea id="q3" name="q3"></textarea>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>4. Have you used a workout app before?</legend>
+      <label class="opt"><input type="radio" name="q4" value="Yes, still using it"> Yes, still using it</label>
+      <label class="opt"><input type="radio" name="q4" value="Yes, but I stopped"> Yes, but I stopped</label>
+      <label class="opt"><input type="radio" name="q4" value="No"> No</label>
+    </fieldset>
+
+    <fieldset id="q5-wrap" class="hidden">
+      <legend><label for="q5">5. If you stopped, why? <span class="hint">(optional)</span></label></legend>
+      <textarea id="q5" name="q5"></textarea>
+    </fieldset>
+
+    <fieldset data-required="text">
+      <legend><label for="q6">6. What would make you use a workout app 3 times a week?</label></legend>
+      <textarea id="q6" name="q6"></textarea>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>7. Do you prefer…</legend>
+      <label class="opt"><input type="radio" name="q7" value="Following a set program"> Following a set program</label>
+      <label class="opt"><input type="radio" name="q7" value="Choosing workouts day by day"> Choosing workouts day by day</label>
+      <label class="opt"><input type="radio" name="q7" value="No preference"> No preference</label>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>8. How important are exercise videos to you?</legend>
+      <div class="scale">
+        <label><input type="radio" name="q8" value="1">1</label>
+        <label><input type="radio" name="q8" value="2">2</label>
+        <label><input type="radio" name="q8" value="3">3</label>
+        <label><input type="radio" name="q8" value="4">4</label>
+        <label><input type="radio" name="q8" value="5">5</label>
+      </div>
+      <div class="scale-ends"><span>Not important</span><span>Essential</span></div>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>9. How much do you spend on fitness each month?</legend>
+      <label class="opt"><input type="radio" name="q9" value="Nothing"> Nothing</label>
+      <label class="opt"><input type="radio" name="q9" value="Under OMR 10"> <span>Under <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>10</span></label>
+      <label class="opt"><input type="radio" name="q9" value="OMR 10–30"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>10–30</span></label>
+      <label class="opt"><input type="radio" name="q9" value="Over OMR 30"> <span>Over <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>30</span></label>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>10. Would you pay <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>4.99 a month for an app that plans your training for you?</legend>
+      <label class="opt"><input type="radio" name="q10" value="Yes"> Yes</label>
+      <label class="opt"><input type="radio" name="q10" value="Maybe"> Maybe</label>
+      <label class="opt"><input type="radio" name="q10" value="No"> No</label>
+    </fieldset>
+
+    <fieldset>
+      <legend><label for="q11">11. Why or why not? <span class="hint">(optional)</span></label></legend>
+      <textarea id="q11" name="q11"></textarea>
+    </fieldset>
+
+    <button type="submit" id="submit-btn">Submit</button>
+    <p id="submit-error" class="submit-error hidden" role="alert"></p>
+  </form>
+
+  <div id="thanks" class="thanks hidden">
+    <h2>Thank you!</h2>
+    <p>Your responses have been recorded.</p>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('survey');
+
+  // Show Q5 only when "Yes, but I stopped" is chosen
+  form.querySelectorAll('input[name=q4]').forEach(r => r.addEventListener('change', () => {
+    document.getElementById('q5-wrap').classList.toggle('hidden', form.q4.value !== 'Yes, but I stopped');
+  }));
+
+  // "I don't exercise" clears the other Q1 options, and vice versa
+  const none = document.getElementById('q1-none');
+  form.querySelectorAll('input[name=q1]').forEach(cb => cb.addEventListener('change', () => {
+    if (cb === none && none.checked) form.querySelectorAll('input[name=q1]').forEach(o => { if (o !== none) o.checked = false; });
+    else if (cb !== none && cb.checked) none.checked = false;
+  }));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let firstBad = null;
+    form.querySelectorAll('fieldset[data-required]').forEach(fs => {
+      fs.querySelector('.error')?.remove();
+      const type = fs.dataset.required;
+      const ok = type === 'text'
+        ? fs.querySelector('textarea').value.trim() !== ''
+        : fs.querySelector('input:checked') !== null;
+      if (!ok) {
+        const msg = document.createElement('div');
+        msg.className = 'error';
+        msg.textContent = 'Please answer this question.';
+        fs.appendChild(msg);
+        firstBad ??= fs;
+      }
+    });
+    if (firstBad) { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    const data = new FormData(form);
+    const one = k => (data.get(k) || '').toString().trim();
+    const payload = {
+      _subject: 'New workout questionnaire response',
+      '1. How do you currently exercise?': data.getAll('q1').join(', '),
+      '2. How do you decide what to do in a workout?': one('q2'),
+      "3. Hardest part of training on your own": one('q3'),
+      '4. Used a workout app before?': one('q4'),
+      '5. If you stopped, why?': one('q4') === 'Yes, but I stopped' ? one('q5') : '',
+      '6. What would make you use an app 3x a week?': one('q6'),
+      '7. Prefers': one('q7'),
+      '8. Importance of exercise videos (1-5)': one('q8'),
+      '9. Monthly fitness spend': one('q9'),
+      '10. Would pay OMR 4.99/month?': one('q10'),
+      '11. Why or why not?': one('q11'),
+    };
+
+    const btn = document.getElementById('submit-btn');
+    const err = document.getElementById('submit-error');
+    btn.disabled = true; btn.textContent = 'Sending…'; err.classList.add('hidden');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.errors?.map(x => x.message).join(', ') || 'Server error ' + res.status);
+      }
+      form.classList.add('hidden');
+      document.getElementById('thanks').classList.remove('hidden');
+      window.scrollTo({ top: 0 });
+    } catch (ex) {
+      err.textContent = 'Sorry, your answers could not be sent (' + ex.message + '). Please try again.';
+      err.classList.remove('hidden');
+      btn.disabled = false; btn.textContent = 'Submit';
+    }
+  });
+</script>
+</body>
+</html>
