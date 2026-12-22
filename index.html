@@ -48,6 +48,15 @@
   button:hover { background: var(--accent-pressed); }
   button:active { background: var(--accent-pressed); transform: translateY(1px); }
   button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .welcome h2 { font-size: 1.2rem; margin: 0 0 8px; }
+  .welcome h3 { font-size: 1rem; margin: 18px 0 6px; }
+  .welcome p { margin: 0 0 10px; }
+  .welcome h3 + p { color: var(--muted); font-size: .95rem; }
+  .welcome button { margin-top: 14px; }
+  p.sub { font-weight: 600; margin: 14px 0 4px; }
+  p.sub:first-of-type { margin-top: 0; }
+  main > h1 { margin-bottom: 20px; }
   .thanks { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
   .thanks pre { text-align: left; background: var(--hover); padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
   .thanks a { color: var(--accent-text); font-weight: 600; }
@@ -64,16 +73,24 @@
 <main>
   <div class="logo" role="img" aria-label="BBR"></div>
   <h1>Barbellbyra2maan · Fitness Questionnaire</h1>
-  <p class="intro">Thank you for taking part in this survey. It takes approximately three minutes to complete. You do not need to provide your name, and sharing contact details is optional.</p>
 
-  <form id="survey" action="https://formspree.io/f/xbgyzann" method="POST" novalidate>
+  <section id="welcome" class="card welcome">
+    <h2>Welcome</h2>
+    <p>Thank you for taking part in this survey. We are gathering feedback on how people approach exercise and fitness. The questionnaire takes approximately three minutes to complete.</p>
+    <h3>Your privacy</h3>
+    <p>You do not need to provide your name, and your responses are anonymous unless you choose to share your email address at the end. If you do, it will be used only to send you a summary of the findings and occasional updates from Barbellbyra2maan. It will be kept confidential and will not be shared with any third party. You may unsubscribe at any time.</p>
+    <button type="button" id="start-btn">Start the questionnaire</button>
+  </section>
+
+  <form id="survey" class="hidden" action="https://formspree.io/f/xbgyzann" method="POST" novalidate>
     <fieldset data-required="checkbox">
       <legend>1. How do you currently exercise? <span class="hint">(Select all that apply.)</span></legend>
-      <label class="opt"><input type="checkbox" name="q1" value="At a gym"> At a gym</label>
-      <label class="opt"><input type="checkbox" name="q1" value="At home"> At home</label>
-      <label class="opt"><input type="checkbox" name="q1" value="Group fitness classes"> Group fitness classes</label>
-      <label class="opt"><input type="checkbox" name="q1" value="Outdoors"> Outdoors</label>
-      <label class="opt"><input type="checkbox" name="q1" value="I do not currently exercise" id="q1-none"> I do not currently exercise</label>
+      <label class="opt"><input type="checkbox" name="q1" value="At a gym"> <span>At a gym</span></label>
+      <label class="opt"><input type="checkbox" name="q1" value="At home"> <span>At home</span></label>
+      <label class="opt"><input type="checkbox" name="q1" value="Group fitness classes"> <span>Group fitness classes</span></label>
+      <label class="opt"><input type="checkbox" name="q1" value="Outdoors"> <span>Outdoors</span></label>
+      <label class="opt"><input type="checkbox" name="q1" value="Other"> <span>Other</span></label>
+      <label class="opt"><input type="checkbox" name="q1" value="I do not currently exercise" id="q1-none"> <span>I do not currently exercise</span></label>
     </fieldset>
 
     <fieldset data-required="radio">
@@ -82,10 +99,12 @@
       <label class="opt"><input type="radio" name="q2" value="A personal trainer guides me"> <span>A personal trainer guides me</span></label>
       <label class="opt"><input type="radio" name="q2" value="I use content from social media or YouTube"> <span>I use content from social media or YouTube</span></label>
       <label class="opt"><input type="radio" name="q2" value="I decide as I go"> <span>I decide as I go</span></label>
+      <label class="opt"><input type="radio" name="q2" value="Other"> <span>Other</span></label>
+      <label class="opt"><input type="radio" name="q2" value="I do not currently work out"> <span>I do not currently work out</span></label>
     </fieldset>
 
     <fieldset data-required="text">
-      <legend><label for="q3">3. What is the greatest challenge you face when training independently?</label></legend>
+      <legend><label for="q3">3. What makes it difficult for you to exercise consistently?</label></legend>
       <textarea id="q3" name="q3"></textarea>
     </fieldset>
 
@@ -101,8 +120,8 @@
       <textarea id="q5" name="q5"></textarea>
     </fieldset>
 
-    <fieldset data-required="text">
-      <legend><label for="q6">6. What would encourage you to use a workout app three times a week?</label></legend>
+    <fieldset>
+      <legend><label for="q6">6. What would make a workout app worth using regularly? <span class="hint">(Optional)</span></label></legend>
       <textarea id="q6" name="q6"></textarea>
     </fieldset>
 
@@ -126,11 +145,17 @@
     </fieldset>
 
     <fieldset data-required="radio">
-      <legend>9. Approximately how much do you spend on fitness each month?</legend>
-      <label class="opt"><input type="radio" name="q9" value="Nothing"> <span>Nothing</span></label>
-      <label class="opt"><input type="radio" name="q9" value="Less than OMR 10"> <span>Less than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>10</span></label>
-      <label class="opt"><input type="radio" name="q9" value="OMR 10–30"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>10–30</span></label>
-      <label class="opt"><input type="radio" name="q9" value="More than OMR 30"> <span>More than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>30</span></label>
+      <legend>9. Approximately how much do you spend each month on:</legend>
+      <p class="sub">a. Gyms and fitness facilities <span class="hint">(for example, gyms, Pilates studios or fitness classes)</span></p>
+      <label class="opt"><input type="radio" name="q9a" value="Nothing"> <span>Nothing</span></label>
+      <label class="opt"><input type="radio" name="q9a" value="Less than OMR 10"> <span>Less than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>10</span></label>
+      <label class="opt"><input type="radio" name="q9a" value="OMR 10–30"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>10–30</span></label>
+      <label class="opt"><input type="radio" name="q9a" value="More than OMR 30"> <span>More than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>30</span></label>
+      <p class="sub">b. Workout apps</p>
+      <label class="opt"><input type="radio" name="q9b" value="Nothing"> <span>Nothing</span></label>
+      <label class="opt"><input type="radio" name="q9b" value="Less than OMR 3"> <span>Less than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3</span></label>
+      <label class="opt"><input type="radio" name="q9b" value="OMR 3–5"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3–5</span></label>
+      <label class="opt"><input type="radio" name="q9b" value="More than OMR 5"> <span>More than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>5</span></label>
     </fieldset>
 
     <fieldset data-required="radio">
@@ -138,18 +163,22 @@
       <label class="opt"><input type="radio" name="q10" value="Nothing"> <span>Nothing</span></label>
       <label class="opt"><input type="radio" name="q10" value="Less than OMR 3"> <span>Less than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3</span></label>
       <label class="opt"><input type="radio" name="q10" value="OMR 3–5"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3–5</span></label>
-      <label class="opt"><input type="radio" name="q10" value="OMR 5–8"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>5–8</span></label>
+      <label class="opt"><input type="radio" name="q10" value="More than OMR 5, up to OMR 8"> <span>More than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>5, up to <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>8</span></label>
       <label class="opt"><input type="radio" name="q10" value="More than OMR 8"> <span>More than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>8</span></label>
     </fieldset>
 
     <fieldset>
-      <legend><label for="q11">11. Please briefly explain your answer to the previous question. <span class="hint">(Optional)</span></label></legend>
-      <textarea id="q11" name="q11"></textarea>
+      <legend>11. Which age group are you in? <span class="hint">(Optional)</span></legend>
+      <label class="opt"><input type="radio" name="q11" value="Under 18"> <span>Under 18</span></label>
+      <label class="opt"><input type="radio" name="q11" value="18–24"> <span>18–24</span></label>
+      <label class="opt"><input type="radio" name="q11" value="25–34"> <span>25–34</span></label>
+      <label class="opt"><input type="radio" name="q11" value="35–44"> <span>35–44</span></label>
+      <label class="opt"><input type="radio" name="q11" value="45 or over"> <span>45 or over</span></label>
     </fieldset>
 
     <fieldset>
-      <legend><label for="q12">12. Would you like to receive a summary of the findings and more information about the purpose of this study? If so, please provide your phone number or email address. <span class="hint">(Optional)</span></label></legend>
-      <input type="text" id="q12" name="q12" autocomplete="off" class="short">
+      <legend><label for="q12">12. Would you like to receive a summary of the findings and occasional updates from Barbellbyra2maan by email? If so, please provide your email address. <span class="hint">(Optional)</span></label></legend>
+      <input type="email" id="q12" name="q12" autocomplete="email" inputmode="email" class="short" placeholder="name@example.com">
     </fieldset>
 
     <button type="submit" id="submit-btn">Submit</button>
@@ -164,10 +193,18 @@
 
 <script>
   const form = document.getElementById('survey');
+  const STOPPED = 'Yes, but I no longer use one';
 
-  // Show Q5 only when "Yes, but I no longer use one" is chosen
+  // Welcome page: show the questions when "Start" is pressed
+  document.getElementById('start-btn').addEventListener('click', () => {
+    document.getElementById('welcome').classList.add('hidden');
+    form.classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+  });
+
+  // Show Q5 only for people who stopped using an app
   form.querySelectorAll('input[name=q4]').forEach(r => r.addEventListener('change', () => {
-    document.getElementById('q5-wrap').classList.toggle('hidden', form.q4.value !== 'Yes, but I no longer use one');
+    document.getElementById('q5-wrap').classList.toggle('hidden', form.q4.value !== STOPPED);
   }));
 
   // "I do not currently exercise" clears the other Q1 options, and vice versa
@@ -177,23 +214,33 @@
     else if (cb !== none && cb.checked) none.checked = false;
   }));
 
+  function flag(fs, text) {
+    const msg = document.createElement('div');
+    msg.className = 'error';
+    msg.textContent = text;
+    fs.appendChild(msg);
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     let firstBad = null;
+    form.querySelectorAll('.error').forEach(el => el.remove());
     form.querySelectorAll('fieldset[data-required]').forEach(fs => {
-      fs.querySelector('.error')?.remove();
       const type = fs.dataset.required;
-      const ok = type === 'text'
-        ? fs.querySelector('textarea').value.trim() !== ''
-        : fs.querySelector('input:checked') !== null;
-      if (!ok) {
-        const msg = document.createElement('div');
-        msg.className = 'error';
-        msg.textContent = 'Please answer this question.';
-        fs.appendChild(msg);
-        firstBad ??= fs;
-      }
+      let ok;
+      if (type === 'text') ok = fs.querySelector('textarea').value.trim() !== '';
+      else if (type === 'radio') {
+        // every group of options in the card needs an answer (Q9 has two)
+        const names = [...new Set([...fs.querySelectorAll('input[type=radio]')].map(i => i.name))];
+        ok = names.every(n => fs.querySelector(`input[name="${n}"]:checked`));
+      } else ok = fs.querySelector('input:checked') !== null;
+      if (!ok) { flag(fs, type === 'radio' && fs.querySelectorAll('p.sub').length ? 'Please answer both parts of this question.' : 'Please answer this question.'); firstBad ??= fs; }
     });
+    const email = document.getElementById('q12');
+    if (email.value.trim() && !email.checkValidity()) {
+      flag(email.closest('fieldset'), 'Please enter a valid email address, or leave this blank.');
+      firstBad ??= email.closest('fieldset');
+    }
     if (firstBad) { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
 
     const data = new FormData(form);
@@ -202,17 +249,19 @@
       _subject: 'New Barbellbyra2maan questionnaire response',
       '1. How do you currently exercise?': data.getAll('q1').join(', '),
       '2. How do you decide what to do during a workout?': one('q2'),
-      '3. What is the greatest challenge you face when training independently?': one('q3'),
+      '3. What makes it difficult for you to exercise consistently?': one('q3'),
       '4. Have you previously used a fitness or workout app?': one('q4'),
-      '5. What made you stop using it?': one('q4') === 'Yes, but I no longer use one' ? one('q5') : '',
-      '6. What would encourage you to use a workout app three times a week?': one('q6'),
+      '5. What made you stop using it?': one('q4') === STOPPED ? one('q5') : '',
+      '6. What would make a workout app worth using regularly?': one('q6'),
       '7. Which approach do you prefer?': one('q7'),
       '8. Importance of exercise demonstration videos (1 = not important, 5 = essential)': one('q8'),
-      '9. Approximate monthly spending on fitness': one('q9'),
+      '9a. Monthly spending on gyms and fitness facilities': one('q9a'),
+      '9b. Monthly spending on workout apps': one('q9b'),
       '10. Willingness to pay per month for a personalised training app': one('q10'),
-      '11. Explanation of previous answer': one('q11'),
-      '12. Contact details for a summary of findings': one('q12'),
+      '11. Age group': one('q11'),
+      '12. Email for summary and updates': one('q12'),
     };
+    if (payload['12. Email for summary and updates']) payload.email = payload['12. Email for summary and updates'];
 
     const btn = document.getElementById('submit-btn');
     const err = document.getElementById('submit-error');
