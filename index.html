@@ -57,6 +57,8 @@
   p.sub { font-weight: 600; margin: 14px 0 4px; }
   p.sub:first-of-type { margin-top: 0; }
   main > h1 { margin-bottom: 20px; }
+  button.back { width: auto; background: transparent; color: var(--accent-text); padding: 6px 2px; margin: 0 0 12px; font-weight: 600; }
+  button.back:hover, button.back:active { background: transparent; text-decoration: underline; transform: none; }
   .thanks { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
   .thanks pre { text-align: left; background: var(--hover); padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
   .thanks a { color: var(--accent-text); font-weight: 600; }
@@ -83,6 +85,7 @@
   </section>
 
   <form id="survey" class="hidden" action="https://formspree.io/f/xbgyzann" method="POST" novalidate>
+    <button type="button" id="back-btn" class="back">← Back</button>
     <fieldset data-required="checkbox">
       <legend>1. How do you currently exercise? <span class="hint">(Select all that apply.)</span></legend>
       <label class="opt"><input type="checkbox" name="q1" value="At a gym"> <span>At a gym</span></label>
@@ -199,6 +202,13 @@
   document.getElementById('start-btn').addEventListener('click', () => {
     document.getElementById('welcome').classList.add('hidden');
     form.classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+  });
+
+  // Back: return to the welcome page; answers already given are kept
+  document.getElementById('back-btn').addEventListener('click', () => {
+    form.classList.add('hidden');
+    document.getElementById('welcome').classList.remove('hidden');
     window.scrollTo({ top: 0 });
   });
 
