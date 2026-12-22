@@ -72,6 +72,12 @@
   button.link { width: auto; display: inline; background: none; border: 0; padding: 0; color: var(--accent-text); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
   button.link:hover, button.link:active { background: none; transform: none; }
   .privacy-text { margin: 4px 10px 10px 38px; color: var(--muted); font-size: .9rem; }
+  /* Screen transitions: the old screen fades out, the new one fades and slides in */
+  .screen-out { animation: screen-out .18s ease-in forwards; }
+  .screen-in { animation: screen-in .35s ease-out; }
+  @keyframes screen-out { to { opacity: 0; transform: translateY(-8px); } }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .screen-out, .screen-in { animation: none; } }
   .thanks { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
   .thanks pre { text-align: left; background: var(--hover); padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
   .thanks a { color: var(--accent-text); font-weight: 600; }
@@ -218,19 +224,32 @@
   const form = document.getElementById('survey');
   const STOPPED = 'Yes, but I no longer use one';
 
+  // Move between screens with a short fade (skipped for people who turn off animations)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let switching = false;
+  function showScreen(from, to) {
+    if (switching) return;
+    switching = true;
+    const swap = () => {
+      from.classList.add('hidden');
+      from.classList.remove('screen-out');
+      window.scrollTo({ top: 0 });
+      to.classList.remove('hidden');
+      to.classList.add('screen-in');
+      to.addEventListener('animationend', () => to.classList.remove('screen-in'), { once: true });
+      switching = false;
+    };
+    if (reduceMotion) return swap();
+    from.classList.add('screen-out');
+    setTimeout(swap, 180);
+  }
+  const welcome = document.getElementById('welcome');
+
   // Welcome page: show the questions when "Start" is pressed
-  document.getElementById('start-btn').addEventListener('click', () => {
-    document.getElementById('welcome').classList.add('hidden');
-    form.classList.remove('hidden');
-    window.scrollTo({ top: 0 });
-  });
+  document.getElementById('start-btn').addEventListener('click', () => showScreen(welcome, form));
 
   // Back: return to the welcome page; answers already given are kept
-  document.getElementById('back-btn').addEventListener('click', () => {
-    form.classList.add('hidden');
-    document.getElementById('welcome').classList.remove('hidden');
-    window.scrollTo({ top: 0 });
-  });
+  document.getElementById('back-btn').addEventListener('click', () => showScreen(form, welcome));
 
   // Back-to-top button: shown only on the questions page, once the reader is near the end
   const toTop = document.getElementById('to-top');
@@ -241,7 +260,7 @@
   window.addEventListener('scroll', updateToTop, { passive: true });
   window.addEventListener('resize', updateToTop);
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  document.querySelectorAll('#start-btn, #back-btn').forEach(b => b.addEventListener('click', () => setTimeout(updateToTop, 50)));
+  document.querySelectorAll('#start-btn, #back-btn').forEach(b => b.addEventListener('click', () => setTimeout(updateToTop, 250)));
 
   // Privacy notice link: show or hide the notice under the tick box
   document.getElementById('privacy-toggle').addEventListener('click', e => {
@@ -336,10 +355,8 @@
         const body = await res.json().catch(() => ({}));
         throw new Error(body.errors?.map(x => x.message).join(', ') || 'Server error ' + res.status);
       }
-      form.classList.add('hidden');
-      document.getElementById('thanks').classList.remove('hidden');
       toTop.classList.remove('show');
-      window.scrollTo({ top: 0 });
+      showScreen(form, document.getElementById('thanks'));
     } catch (ex) {
       err.textContent = 'Your response could not be submitted (' + ex.message + '). Please try again.';
       err.classList.remove('hidden');
