@@ -105,7 +105,7 @@
     <h2>Welcome</h2>
     <p>Thank you for taking part in this survey. We are gathering feedback on how people approach exercise and fitness. The questionnaire takes approximately three minutes to complete.</p>
     <h3>Your privacy</h3>
-    <p>You do not need to provide your name, and your responses are anonymous unless you choose to share your email address. If you do, it will be used only to send you a summary of the findings and, if you subscribe, the Barbellbyra2maan emailer. Your email address will be kept confidential and will not be shared with any third party. You may unsubscribe at any time.</p>
+    <p>You do not need to provide your name, and your responses are anonymous unless you choose to share your email address. If you do, it will be used only to send you a summary of the findings and, if you subscribe, the Barbellbyra2maan newsletter. Your email address will be kept confidential and will not be shared with any third party. You may unsubscribe at any time.</p>
     <button type="button" id="start-btn">Start the questionnaire</button>
   </section>
 
@@ -131,8 +131,8 @@
       <label class="opt"><input type="radio" name="q2" value="I do not currently work out"> <span>I do not currently work out</span></label>
     </fieldset>
 
-    <fieldset data-required="text">
-      <legend><label for="q3">3. What makes it difficult for you to exercise consistently?</label></legend>
+    <fieldset>
+      <legend><label for="q3">3. What makes it difficult for you to exercise consistently? <span class="hint">(Optional)</span></label></legend>
       <textarea id="q3" name="q3"></textarea>
     </fieldset>
 
@@ -191,7 +191,7 @@
       <label class="opt"><input type="radio" name="q10" value="Nothing"> <span>Nothing</span></label>
       <label class="opt"><input type="radio" name="q10" value="Less than OMR 3"> <span>Less than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3</span></label>
       <label class="opt"><input type="radio" name="q10" value="OMR 3–5"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3–5</span></label>
-      <label class="opt"><input type="radio" name="q10" value="More than OMR 5, up to OMR 8"> <span>More than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>5, up to <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>8</span></label>
+      <label class="opt"><input type="radio" name="q10" value="OMR 5–8"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>5–8</span></label>
       <label class="opt"><input type="radio" name="q10" value="More than OMR 8"> <span>More than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>8</span></label>
     </fieldset>
 
@@ -211,8 +211,8 @@
 
     <fieldset class="consent">
       <label class="opt" id="privacy-row"><input type="checkbox" id="privacy" name="privacy" value="Yes"> <span>I have read and agree to the <button type="button" class="link" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-text">privacy notice</button>.</span></label>
-      <div id="privacy-text" class="privacy-wrap" aria-hidden="true"><div><p class="privacy-text">You do not need to provide your name, and your responses are anonymous unless you choose to share your email address. If you do, it will be used only to send you a summary of the findings and, if you subscribe, the Barbellbyra2maan emailer. Your email address will be kept confidential and will not be shared with any third party. You may unsubscribe at any time.</p></div></div>
-      <label class="opt"><input type="checkbox" id="subscribe" name="subscribe" value="Yes"> <span>Subscribe to the Barbellbyra2maan emailer <span class="hint">(Optional. Please enter your email address in question 12.)</span></span></label>
+      <div id="privacy-text" class="privacy-wrap" aria-hidden="true"><div><p class="privacy-text">You do not need to provide your name, and your responses are anonymous unless you choose to share your email address. If you do, it will be used only to send you a summary of the findings and, if you subscribe, the Barbellbyra2maan newsletter. Your email address will be kept confidential and will not be shared with any third party. You may unsubscribe at any time.</p></div></div>
+      <label class="opt"><input type="checkbox" id="subscribe" name="subscribe" value="Yes"> <span>Subscribe to the Barbellbyra2maan newsletter <span class="hint">(Optional. Please enter your email address in question 12.)</span></span></label>
     </fieldset>
 
     <button type="submit" id="submit-btn">Submit</button>
@@ -318,7 +318,7 @@
     }
     const consent = document.querySelector('fieldset.consent');
     if (document.getElementById('subscribe').checked && !email.value.trim()) {
-      flag(email.closest('fieldset'), 'Please enter your email address to subscribe to the emailer.');
+      flag(email.closest('fieldset'), 'Please enter your email address to subscribe to the newsletter.');
       firstBad ??= email.closest('fieldset');
     }
     if (!document.getElementById('privacy').checked) {
@@ -345,7 +345,7 @@
       '11. Age group': one('q11'),
       '12. Email for summary of findings': one('q12'),
       'Agreed to privacy notice': document.getElementById('privacy').checked ? 'Yes' : 'No',
-      'Subscribed to emailer': document.getElementById('subscribe').checked ? 'Yes' : 'No',
+      'Subscribed to newsletter': document.getElementById('subscribe').checked ? 'Yes' : 'No',
     };
     if (payload['12. Email for summary of findings']) payload.email = payload['12. Email for summary of findings'];
 
