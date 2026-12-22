@@ -1,6 +1,6 @@
 # workout-survey
 
-Barbell by Ra2maan fitness questionnaire: a one-page form about workout habits and interest in a training app (12 questions).
+barbellbyra2maan fitness questionnaire: a one-page form about workout habits and interest in a training app (12 questions).
 
 - `index.html` is the whole questionnaire: questions, styling, and the submit logic.
 - Answers are sent to Formspree (form `xbgyzann`) and appear in the Formspree dashboard and by email.

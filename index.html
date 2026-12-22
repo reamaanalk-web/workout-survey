@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbell by Ra2maan · Fitness Questionnaire</title>
+<title>barbellbyra2maan · Fitness Questionnaire</title>
 <style>
   :root {
-    /* Barbell by Ra2maan brand colours */
+    /* barbellbyra2maan brand colours */
     --accent: #C8102E; --accent-pressed: #A50D26; --accent-text: #C8102E; --on-accent: #FFFFFF;
     --bg: #FBF4F3; --card: #FFFFFF; --hover: #F3E6E4; --border: #EBD9D7;
     --text: #141414; --muted: #7A5457;
@@ -59,7 +59,7 @@
 </head>
 <body>
 <main>
-  <h1>Barbell by Ra2maan · Fitness Questionnaire</h1>
+  <h1>barbellbyra2maan · Fitness Questionnaire</h1>
   <p class="intro">Thank you for taking part in this survey. It takes approximately three minutes to complete. You do not need to provide your name, and sharing contact details is optional.</p>
 
   <form id="survey" action="https://formspree.io/f/xbgyzann" method="POST" novalidate>
@@ -195,7 +195,7 @@
     const data = new FormData(form);
     const one = k => (data.get(k) || '').toString().trim();
     const payload = {
-      _subject: 'New Barbell by Ra2maan questionnaire response',
+      _subject: 'New barbellbyra2maan questionnaire response',
       '1. How do you currently exercise?': data.getAll('q1').join(', '),
       '2. How do you decide what to do during a workout?': one('q2'),
       '3. What is the greatest challenge you face when training independently?': one('q3'),
