@@ -5,42 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barbell by Ra2maan · Fitness Questionnaire</title>
 <style>
-  :root { --accent: #1f7a5c; --bg: #f5f7f6; --card: #fff; --text: #1d2422; --muted: #66706d; --border: #dce2e0; }
+  :root {
+    /* Barbell by Ra2maan brand colours */
+    --accent: #C8102E; --accent-pressed: #A50D26; --accent-text: #C8102E; --on-accent: #FFFFFF;
+    --bg: #FBF4F3; --card: #FFFFFF; --hover: #F3E6E4; --border: #EBD9D7;
+    --text: #141414; --muted: #7A5457;
+    color-scheme: light dark;
+  }
+  /* Dark mode: brand background #1A1214; card, line and text tints derived from it for readable contrast */
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1A1214; --card: #241A1C; --hover: #2E2225; --border: #3A2A2D;
+            --text: #FBF4F3; --muted: #C9A9AC; --accent-text: #F0566B; }
+  }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
   main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
   h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h1::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--accent); margin-bottom: 14px; }
   .intro { color: var(--muted); margin: 0 0 24px; }
   fieldset { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 0 0 14px; }
   legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: 10px; }
   legend + * { clear: both; }
   .hint { font-weight: 400; color: var(--muted); font-size: .9rem; }
   label.opt { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
-  label.opt:hover { background: #eef4f1; }
+  label.opt:hover { background: var(--hover); }
   input[type=radio], input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
-  textarea { width: 100%; min-height: 72px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; }
-  input.short { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
-  input.short:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  textarea { background: var(--card); color: var(--text); width: 100%; min-height: 72px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; }
+  input.short { background: var(--card); color: var(--text); width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+  input.short:focus, textarea:focus { outline: 2px solid var(--accent-text); border-color: transparent; }
   .scale { display: flex; gap: 8px; }
   .scale label { flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 10px 0; cursor: pointer; font-weight: 600; }
   .scale input { position: absolute; opacity: 0; pointer-events: none; }
-  .scale label:has(input:checked) { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .scale label:has(input:checked) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .scale label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .scale-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin-top: 6px; }
   .hidden { display: none; }
-  .error { color: #b3261e; font-size: .9rem; margin-top: 6px; }
-  button { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 14px 22px; font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
-  button:hover { filter: brightness(1.08); }
+  .error { color: var(--accent-text); font-size: .9rem; margin-top: 6px; }
+  button { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; padding: 14px 22px; font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
+  button:hover { background: var(--accent-pressed); }
+  button:active { background: var(--accent-pressed); transform: translateY(1px); }
+  button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
   .thanks { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
-  .thanks pre { text-align: left; background: #f0f3f2; padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
-  .thanks a { color: var(--accent); font-weight: 600; }
+  .thanks pre { text-align: left; background: var(--hover); padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
+  .thanks a { color: var(--accent-text); font-weight: 600; }
   .thanks button { width: auto; margin-top: 8px; }
   /* New Omani rial sign (U+20C4, Central Bank of Oman 2025), drawn from SVG since most fonts don't have it yet */
   .omr { display: inline-block; width: 1.3em; height: .72em; vertical-align: -.05em; margin-right: .1em; background: currentColor;
           -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 741.36 415.06%22%3E%3Cpath d=%22M259.9,219.89c-.63-49.2,11.44-95.41,35.76-137.75C331.7,19.4,371.24-.36,439.78,34.99c10.67,5.5,53.6,35.43,57.81,44.54,5.03,10.87-27.48,103.87-29.11,122.3-34.69-37.51-99.37-98.66-154.85-69.62-45.05,23.58-12.02,62.54,11.46,87.68h406.25l-39.14,70.23-289.2-2c-1.11,4.66.87,3.3,2.53,4.6,12.44,9.72,80.97,31.54,94.75,31.54l172.05,1.99-39.49,71.25H10.03l39.24-71.24h272.14l-37.11-36.13H69.33l39.23-70.23h151.33Z%22/%3E%3C/svg%3E') center/contain no-repeat; mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 741.36 415.06%22%3E%3Cpath d=%22M259.9,219.89c-.63-49.2,11.44-95.41,35.76-137.75C331.7,19.4,371.24-.36,439.78,34.99c10.67,5.5,53.6,35.43,57.81,44.54,5.03,10.87-27.48,103.87-29.11,122.3-34.69-37.51-99.37-98.66-154.85-69.62-45.05,23.58-12.02,62.54,11.46,87.68h406.25l-39.14,70.23-289.2-2c-1.11,4.66.87,3.3,2.53,4.6,12.44,9.72,80.97,31.54,94.75,31.54l172.05,1.99-39.49,71.25H10.03l39.24-71.24h272.14l-37.11-36.13H69.33l39.23-70.23h151.33Z%22/%3E%3C/svg%3E') center/contain no-repeat; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   button:disabled { opacity: .6; cursor: wait; }
-  .submit-error { color: #b3261e; margin: 10px 0 0; text-align: center; }
+  .submit-error { color: var(--accent-text); margin: 10px 0 0; text-align: center; }
 </style>
 </head>
 <body>
