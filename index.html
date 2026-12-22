@@ -158,24 +158,24 @@
     </fieldset>
 
     <fieldset id="q5-wrap" class="hidden">
-      <legend><label for="q5">5. What made you stop using it? <span class="hint">(Optional)</span></label></legend>
+      <legend><label for="q5">4a. What made you stop using it? <span class="hint">(Optional)</span></label></legend>
       <textarea id="q5" name="q5"></textarea>
     </fieldset>
 
     <fieldset>
-      <legend><label for="q6">6. What would make a workout app worth using regularly? <span class="hint">(Optional)</span></label></legend>
+      <legend><label for="q6">5. What would make a workout app worth using regularly? <span class="hint">(Optional)</span></label></legend>
       <textarea id="q6" name="q6"></textarea>
     </fieldset>
 
     <fieldset data-required="radio">
-      <legend>7. Which approach do you prefer?</legend>
+      <legend>6. Which approach do you prefer?</legend>
       <label class="opt"><input type="radio" name="q7" value="Following a structured programme"> <span>Following a structured programme</span></label>
       <label class="opt"><input type="radio" name="q7" value="Selecting workouts on a daily basis"> <span>Selecting workouts on a daily basis</span></label>
       <label class="opt"><input type="radio" name="q7" value="No preference"> <span>No preference</span></label>
     </fieldset>
 
     <fieldset data-required="radio">
-      <legend>8. How important are exercise demonstration videos to you? <span class="hint">(1 = not important, 5 = essential)</span></legend>
+      <legend>7. How important are exercise demonstration videos to you? <span class="hint">(1 = not important, 5 = essential)</span></legend>
       <div class="scale">
         <label><input type="radio" name="q8" value="1">1</label>
         <label><input type="radio" name="q8" value="2">2</label>
@@ -187,7 +187,7 @@
     </fieldset>
 
     <fieldset data-required="radio">
-      <legend>9. Approximately how much do you spend each month on:</legend>
+      <legend>8. Approximately how much do you spend each month on:</legend>
       <p class="sub">a. Gyms and fitness facilities <span class="hint">(gyms, Pilates studios, fitness classes, etc.)</span></p>
       <label class="opt"><input type="radio" name="q9a" value="Nothing"> <span>Nothing</span></label>
       <label class="opt"><input type="radio" name="q9a" value="Less than OMR 10"> <span>Less than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>10</span></label>
@@ -201,7 +201,7 @@
     </fieldset>
 
     <fieldset data-required="radio">
-      <legend>10. How much would you be willing to pay per month for a workout app with ready-made training programmes?</legend>
+      <legend>9. How much would you be willing to pay per month for a workout app with ready-made training programmes?</legend>
       <label class="opt"><input type="radio" name="q10" value="Nothing"> <span>Nothing</span></label>
       <label class="opt"><input type="radio" name="q10" value="Less than OMR 3"> <span>Less than <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3</span></label>
       <label class="opt"><input type="radio" name="q10" value="OMR 3–5"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3–5</span></label>
@@ -210,7 +210,7 @@
     </fieldset>
 
     <fieldset>
-      <legend>11. Which age group are you in? <span class="hint">(Optional)</span></legend>
+      <legend>10. Which age group are you in? <span class="hint">(Optional)</span></legend>
       <label class="opt"><input type="radio" name="q11" value="Under 18"> <span>Under 18</span></label>
       <label class="opt"><input type="radio" name="q11" value="18–24"> <span>18–24</span></label>
       <label class="opt"><input type="radio" name="q11" value="25–34"> <span>25–34</span></label>
@@ -219,14 +219,14 @@
     </fieldset>
 
     <fieldset>
-      <legend><label for="q12">12. Would you like to receive a summary of the findings by email? If so, please provide your email address. <span class="hint">(Optional)</span></label></legend>
+      <legend><label for="q12">11. Would you like to receive a summary of the findings by email? If so, please provide your email address. <span class="hint">(Optional)</span></label></legend>
       <input type="email" id="q12" name="q12" autocomplete="email" inputmode="email" class="short" placeholder="name@example.com">
     </fieldset>
 
     <fieldset class="consent">
       <label class="opt" id="privacy-row"><input type="checkbox" id="privacy" name="privacy" value="Yes"> <span>I have read and agree to the <button type="button" class="link" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-text">privacy notice</button>.</span></label>
       <div id="privacy-text" class="privacy-wrap" aria-hidden="true"><div><p class="privacy-text">You do not need to provide your name, and your responses are anonymous unless you choose to share your email address. If you do, it will be used only to send you a summary of the findings and, if you subscribe, the Barbellbyra2maan newsletter. Your email address will be kept confidential and will not be shared with any third party.</p></div></div>
-      <label class="opt"><input type="checkbox" id="subscribe" name="subscribe" value="Yes"> <span>Subscribe to the Barbellbyra2maan newsletter <span class="hint">(Optional. Please enter your email address in question 12.)</span></span></label>
+      <label class="opt"><input type="checkbox" id="subscribe" name="subscribe" value="Yes"> <span>Subscribe to the Barbellbyra2maan newsletter <span class="hint">(Optional. Please enter your email address in question 11.)</span></span></label>
     </fieldset>
 
     <button type="submit" id="submit-btn">Submit</button>
@@ -386,19 +386,19 @@
       '2. How do you decide what to do during a workout?': one('q2') === 'Other' && one('q2-other') ? 'Other: ' + one('q2-other') : one('q2'),
       '3. What makes it difficult for you to exercise consistently?': one('q3'),
       '4. Have you previously used a fitness or workout app?': one('q4'),
-      '5. What made you stop using it?': one('q4') === STOPPED ? one('q5') : '',
-      '6. What would make a workout app worth using regularly?': one('q6'),
-      '7. Which approach do you prefer?': one('q7'),
-      '8. Importance of exercise demonstration videos (1 = not important, 5 = essential)': one('q8'),
-      '9a. Monthly spending on gyms and fitness facilities': one('q9a'),
-      '9b. Monthly spending on workout apps': one('q9b'),
-      '10. Willingness to pay per month for an app with ready-made training programmes': one('q10'),
-      '11. Age group': one('q11'),
-      '12. Email for summary of findings': one('q12'),
+      '4a. What made you stop using it?': one('q4') === STOPPED ? one('q5') : '',
+      '5. What would make a workout app worth using regularly?': one('q6'),
+      '6. Which approach do you prefer?': one('q7'),
+      '7. Importance of exercise demonstration videos (1 = not important, 5 = essential)': one('q8'),
+      '8a. Monthly spending on gyms and fitness facilities': one('q9a'),
+      '8b. Monthly spending on workout apps': one('q9b'),
+      '9. Willingness to pay per month for an app with ready-made training programmes': one('q10'),
+      '10. Age group': one('q11'),
+      '11. Email for summary of findings': one('q12'),
       'Agreed to privacy notice': document.getElementById('privacy').checked ? 'Yes' : 'No',
       'Subscribed to newsletter': document.getElementById('subscribe').checked ? 'Yes' : 'No',
     };
-    if (payload['12. Email for summary of findings']) payload.email = payload['12. Email for summary of findings'];
+    if (payload['11. Email for summary of findings']) payload.email = payload['11. Email for summary of findings'];
 
     const btn = document.getElementById('submit-btn');
     const err = document.getElementById('submit-error');
