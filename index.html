@@ -31,7 +31,8 @@
   legend + * { clear: both; }
   .hint { font-weight: 400; color: var(--muted); font-size: .9rem; }
   label.opt { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
-  label.opt:hover { background: var(--hover); }
+  /* No row highlight when pointing at or tapping an answer; no grey tap flash on phones */
+  label.opt, .scale label, button { -webkit-tap-highlight-color: transparent; }
   input[type=radio], input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
   textarea { background: var(--card); color: var(--text); width: 100%; min-height: 72px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; }
   input.short { background: var(--card); color: var(--text); width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
