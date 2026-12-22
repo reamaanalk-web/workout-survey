@@ -72,6 +72,11 @@
   button.link { width: auto; display: inline; background: none; border: 0; padding: 0; color: var(--accent-text); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
   button.link:hover, button.link:active { background: none; transform: none; }
   .privacy-text { margin: 4px 10px 10px 38px; color: var(--muted); font-size: .9rem; }
+  /* Privacy notice: slides open and closed smoothly */
+  .privacy-wrap { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease, opacity .3s ease; }
+  .privacy-wrap > div { overflow: hidden; }
+  .privacy-wrap.open { grid-template-rows: 1fr; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .privacy-wrap { transition: none; } }
   /* Screen transitions: the old screen fades out, the new one fades and slides in */
   .screen-out { animation: screen-out .18s ease-in forwards; }
   .screen-in { animation: screen-in .35s ease-out; }
@@ -205,7 +210,7 @@
 
     <fieldset class="consent">
       <label class="opt" id="privacy-row"><input type="checkbox" id="privacy" name="privacy" value="Yes"> <span>I have read and agree to the <button type="button" class="link" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-text">privacy notice</button>.</span></label>
-      <p id="privacy-text" class="privacy-text hidden">You do not need to provide your name, and your responses are anonymous unless you choose to share your email address. If you do, it will be used only to send you a summary of the findings and, if you subscribe, the Barbellbyra2maan emailer. Your email address will be kept confidential and will not be shared with any third party. You may unsubscribe at any time.</p>
+      <div id="privacy-text" class="privacy-wrap" aria-hidden="true"><div><p class="privacy-text">You do not need to provide your name, and your responses are anonymous unless you choose to share your email address. If you do, it will be used only to send you a summary of the findings and, if you subscribe, the Barbellbyra2maan emailer. Your email address will be kept confidential and will not be shared with any third party. You may unsubscribe at any time.</p></div></div>
       <label class="opt"><input type="checkbox" id="subscribe" name="subscribe" value="Yes"> <span>Subscribe to the Barbellbyra2maan emailer <span class="hint">(Optional. Please enter your email address in question 12.)</span></span></label>
     </fieldset>
 
@@ -266,8 +271,9 @@
   document.getElementById('privacy-toggle').addEventListener('click', e => {
     e.preventDefault();
     const t = document.getElementById('privacy-text');
-    t.classList.toggle('hidden');
-    e.currentTarget.setAttribute('aria-expanded', String(!t.classList.contains('hidden')));
+    const open = t.classList.toggle('open');
+    t.setAttribute('aria-hidden', String(!open));
+    e.currentTarget.setAttribute('aria-expanded', String(open));
   });
 
   // Show Q5 only for people who stopped using an app
