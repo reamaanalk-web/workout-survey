@@ -89,6 +89,7 @@
   @keyframes screen-out { to { opacity: 0; transform: translateY(-8px); } }
   @keyframes screen-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .screen-out, .screen-in { animation: none; } }
+  fieldset { scroll-margin-top: 16px; }
   .thanks { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
   .thanks pre { text-align: left; background: var(--hover); padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
   .connect-label { color: var(--muted); margin: 0 0 14px; }
@@ -307,6 +308,24 @@
     };
     form.querySelectorAll(`input[name=${q}]`).forEach(i => i.addEventListener('change', () => setTimeout(sync)));
     sync();
+  });
+
+  // After a single-choice answer, glide to the next question
+  // (not for multi-select or text, not while "Other" needs typing, and Q9 waits for both parts)
+  form.addEventListener('change', e => {
+    const input = e.target;
+    if (input.type !== 'radio') return;
+    const fs = input.closest('fieldset');
+    if (input.value === 'Other') return;
+    const names = [...new Set([...fs.querySelectorAll('input[type=radio]')].map(i => i.name))];
+    if (!names.every(n => fs.querySelector(`input[name="${n}"]:checked`))) return;
+    if (fs.dataset.advanced) return;          // only the first time a question is answered
+    fs.dataset.advanced = '1';
+    setTimeout(() => {
+      let next = fs.nextElementSibling;
+      while (next && (next.tagName !== 'FIELDSET' || next.classList.contains('hidden'))) next = next.nextElementSibling;
+      if (next) next.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }, 280);
   });
 
   // Show Q5 only for people who stopped using an app
