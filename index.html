@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workout Habits Questionnaire</title>
+<title>Barbell by Ra2maan · Fitness Questionnaire</title>
 <style>
   :root { --accent: #1f7a5c; --bg: #f5f7f6; --card: #fff; --text: #1d2422; --muted: #66706d; --border: #dce2e0; }
   * { box-sizing: border-box; }
@@ -19,7 +19,8 @@
   label.opt:hover { background: #eef4f1; }
   input[type=radio], input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
   textarea { width: 100%; min-height: 72px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; resize: vertical; }
-  textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  input.short { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+  input.short:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
   .scale { display: flex; gap: 8px; }
   .scale label { flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 10px 0; cursor: pointer; font-weight: 600; }
   .scale input { position: absolute; opacity: 0; pointer-events: none; }
@@ -32,6 +33,7 @@
   button:hover { filter: brightness(1.08); }
   .thanks { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center; }
   .thanks pre { text-align: left; background: #f0f3f2; padding: 12px; border-radius: 8px; overflow: auto; font-size: .85rem; }
+  .thanks a { color: var(--accent); font-weight: 600; }
   .thanks button { width: auto; margin-top: 8px; }
   /* New Omani rial sign (U+20C4, Central Bank of Oman 2025), drawn from SVG since most fonts don't have it yet */
   .omr { display: inline-block; width: 1.3em; height: .72em; vertical-align: -.05em; margin-right: .1em; background: currentColor;
@@ -43,8 +45,8 @@
 </head>
 <body>
 <main>
-  <h1>Workout Habits Questionnaire</h1>
-  <p class="intro">Takes about 3 minutes. Your answers help us understand how people train.</p>
+  <h1>Barbell by Ra2maan · Fitness Questionnaire</h1>
+  <p class="intro">Thank you for taking part. You don't need to give your name, and sharing contact details is optional.</p>
 
   <form id="survey" action="https://formspree.io/f/xbgyzann" method="POST" novalidate>
     <fieldset data-required="checkbox">
@@ -87,7 +89,7 @@
     </fieldset>
 
     <fieldset data-required="radio">
-      <legend>7. Do you prefer…</legend>
+      <legend>7. Do you prefer:</legend>
       <label class="opt"><input type="radio" name="q7" value="Following a set program"> Following a set program</label>
       <label class="opt"><input type="radio" name="q7" value="Choosing workouts day by day"> Choosing workouts day by day</label>
       <label class="opt"><input type="radio" name="q7" value="No preference"> No preference</label>
@@ -114,15 +116,22 @@
     </fieldset>
 
     <fieldset data-required="radio">
-      <legend>10. Would you pay <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>4.99 a month for an app that plans your training for you?</legend>
-      <label class="opt"><input type="radio" name="q10" value="Yes"> Yes</label>
-      <label class="opt"><input type="radio" name="q10" value="Maybe"> Maybe</label>
-      <label class="opt"><input type="radio" name="q10" value="No"> No</label>
+      <legend>10. How much would you be willing to pay each month for a workout app that plans your training for you?</legend>
+      <label class="opt"><input type="radio" name="q10" value="Nothing"> <span>Nothing</span></label>
+      <label class="opt"><input type="radio" name="q10" value="Under OMR 3"> <span>Under <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3</span></label>
+      <label class="opt"><input type="radio" name="q10" value="OMR 3–5"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>3–5</span></label>
+      <label class="opt"><input type="radio" name="q10" value="OMR 5–8"> <span><span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>5–8</span></label>
+      <label class="opt"><input type="radio" name="q10" value="Over OMR 8"> <span>Over <span class="omr" aria-hidden="true"></span><span class="sr-only">OMR </span>8</span></label>
     </fieldset>
 
     <fieldset>
       <legend><label for="q11">11. Why or why not? <span class="hint">(optional)</span></label></legend>
       <textarea id="q11" name="q11"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend><label for="q12">12. Would you like us to share a summary of the findings with you, along with what this study is for? If so, leave your phone number or email. <span class="hint">(optional)</span></label></legend>
+      <input type="text" id="q12" name="q12" autocomplete="off" class="short">
     </fieldset>
 
     <button type="submit" id="submit-btn">Submit</button>
@@ -131,7 +140,7 @@
 
   <div id="thanks" class="thanks hidden">
     <h2>Thank you!</h2>
-    <p>Your responses have been recorded.</p>
+    <p>Follow us on Instagram: <a href="https://www.instagram.com/barbellbyra2maan/" target="_blank" rel="noopener">@barbellbyra2maan</a></p>
   </div>
 </main>
 
@@ -172,7 +181,7 @@
     const data = new FormData(form);
     const one = k => (data.get(k) || '').toString().trim();
     const payload = {
-      _subject: 'New workout questionnaire response',
+      _subject: 'New Barbell by Ra2maan questionnaire response',
       '1. How do you currently exercise?': data.getAll('q1').join(', '),
       '2. How do you decide what to do in a workout?': one('q2'),
       "3. Hardest part of training on your own": one('q3'),
@@ -182,8 +191,9 @@
       '7. Prefers': one('q7'),
       '8. Importance of exercise videos (1-5)': one('q8'),
       '9. Monthly fitness spend': one('q9'),
-      '10. Would pay OMR 4.99/month?': one('q10'),
+      '10. Willing to pay per month for a planning app': one('q10'),
       '11. Why or why not?': one('q11'),
+      '12. Contact for summary (phone/email)': one('q12'),
     };
 
     const btn = document.getElementById('submit-btn');
