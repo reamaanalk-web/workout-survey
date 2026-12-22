@@ -77,7 +77,12 @@
   .privacy-wrap { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease, opacity .3s ease; }
   .privacy-wrap > div { overflow: hidden; }
   .privacy-wrap.open { grid-template-rows: 1fr; opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .privacy-wrap { transition: none; } }
+  /* "Other" text boxes: slide open when Other is selected */
+  .other-wrap { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .25s ease, opacity .25s ease; }
+  .other-wrap > div { overflow: hidden; padding: 0 2px; }
+  .other-wrap.open { grid-template-rows: 1fr; opacity: 1; }
+  input.other-text { margin: 2px 0 8px 38px; width: calc(100% - 38px); }
+  @media (prefers-reduced-motion: reduce) { .privacy-wrap, .other-wrap { transition: none; } }
   /* Screen transitions: the old screen fades out, the new one fades and slides in */
   .screen-out { animation: screen-out .18s ease-in forwards; }
   .screen-in { animation: screen-in .35s ease-out; }
@@ -118,6 +123,7 @@
       <label class="opt"><input type="checkbox" name="q1" value="Group fitness classes"> <span>Group fitness classes</span></label>
       <label class="opt"><input type="checkbox" name="q1" value="Outdoors"> <span>Outdoors</span></label>
       <label class="opt"><input type="checkbox" name="q1" value="Other"> <span>Other</span></label>
+      <div class="other-wrap" id="q1-other-wrap"><div><input type="text" class="short other-text" id="q1-other" name="q1-other" placeholder="Please specify" aria-label="Please specify" maxlength="200"></div></div>
       <label class="opt"><input type="checkbox" name="q1" value="I do not currently exercise" id="q1-none"> <span>I do not currently exercise</span></label>
     </fieldset>
 
@@ -128,6 +134,7 @@
       <label class="opt"><input type="radio" name="q2" value="I use content from social media or YouTube"> <span>I use content from social media or YouTube</span></label>
       <label class="opt"><input type="radio" name="q2" value="I decide as I go"> <span>I decide as I go</span></label>
       <label class="opt"><input type="radio" name="q2" value="Other"> <span>Other</span></label>
+      <div class="other-wrap" id="q2-other-wrap"><div><input type="text" class="short other-text" id="q2-other" name="q2-other" placeholder="Please specify" aria-label="Please specify" maxlength="200"></div></div>
       <label class="opt"><input type="radio" name="q2" value="I do not currently work out"> <span>I do not currently work out</span></label>
     </fieldset>
 
@@ -277,6 +284,21 @@
     e.currentTarget.setAttribute('aria-expanded', String(open));
   });
 
+  // "Other": show a text box under it while it is selected (Q1 and Q2)
+  ['q1', 'q2'].forEach(q => {
+    const wrap = document.getElementById(q + '-other-wrap');
+    const text = document.getElementById(q + '-other');
+    const sync = () => {
+      const on = !!form.querySelector(`input[name=${q}][value="Other"]:checked`);
+      const was = wrap.classList.contains('open');
+      wrap.classList.toggle('open', on);
+      text.tabIndex = on ? 0 : -1;
+      if (on && !was) setTimeout(() => text.focus({ preventScroll: true }), 260);
+    };
+    form.querySelectorAll(`input[name=${q}]`).forEach(i => i.addEventListener('change', () => setTimeout(sync)));
+    sync();
+  });
+
   // Show Q5 only for people who stopped using an app
   form.querySelectorAll('input[name=q4]').forEach(r => r.addEventListener('change', () => {
     document.getElementById('q5-wrap').classList.toggle('hidden', form.q4.value !== STOPPED);
@@ -331,8 +353,8 @@
     const one = k => (data.get(k) || '').toString().trim();
     const payload = {
       _subject: 'New Barbellbyra2maan questionnaire response',
-      '1. How do you currently exercise?': data.getAll('q1').join(', '),
-      '2. How do you decide what to do during a workout?': one('q2'),
+      '1. How do you currently exercise?': data.getAll('q1').map(v => v === 'Other' && one('q1-other') ? 'Other: ' + one('q1-other') : v).join(', '),
+      '2. How do you decide what to do during a workout?': one('q2') === 'Other' && one('q2-other') ? 'Other: ' + one('q2-other') : one('q2'),
       '3. What makes it difficult for you to exercise consistently?': one('q3'),
       '4. Have you previously used a fitness or workout app?': one('q4'),
       '5. What made you stop using it?': one('q4') === STOPPED ? one('q5') : '',
